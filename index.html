@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10141d">
+<meta name="description" content="MISOYU OS — l'interface de POSOLE 1">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
+<title>POSOLE 1 — MISOYU</title>
+<style>
+:root{--bg:#10141d;--line:#ffffff18;--txt:#f5f7fb;--muted:#a1aec1;--mint:#8be4d7}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button{font:inherit;color:inherit;border:0;cursor:pointer}
+#app{height:100dvh;width:100%;padding:clamp(12px,2vw,24px);display:flex;flex-direction:column;gap:clamp(10px,1.7vh,18px);background:radial-gradient(ellipse at 75% 0%,#7892c52a,transparent 42%),radial-gradient(ellipse at 0% 100%,#8be4d710,transparent 38%),var(--bg)}
+header{height:42px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}.brand{display:flex;align-items:center;gap:10px}.mark{width:30px;height:30px;border-radius:10px;background:linear-gradient(145deg,#b7f4e8,#a3a4ff);display:grid;place-items:center;color:#111927;font-weight:950}.brand strong{letter-spacing:.16em;font-size:13px}.brand small{color:var(--muted);font-size:10px;letter-spacing:.12em;margin-left:8px}.status{display:flex;align-items:center;gap:16px;color:var(--muted);font-size:12px}.status b{color:var(--txt);font-weight:600}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mint);margin-right:6px;box-shadow:0 0 10px #8be4d780}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(220px,.8fr);gap:clamp(12px,2vw,24px)}
+.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,38px);background:linear-gradient(120deg,#252f42 0%,#1b2433 58%,#20263a 100%);display:flex;flex-direction:column;justify-content:space-between;min-height:0}
+.hero:after{content:"";position:absolute;width:min(42vw,460px);aspect-ratio:1;right:-5%;top:7%;border-radius:50%;border:1px solid #ffffff12;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff05;pointer-events:none}
+.hero-copy{position:relative;z-index:1}.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--mint);font-weight:750}.hero h1{font-size:clamp(29px,5vw,62px);line-height:.98;letter-spacing:-.055em;margin:15px 0 12px;max-width:560px}.hero p{margin:0;color:#bdc8d8;font-size:clamp(12px,1.4vw,15px);max-width:390px;line-height:1.55}
+.feature-art{position:absolute;right:9%;top:17%;width:min(35%,330px);aspect-ratio:1.35;transform:rotate(-8deg);border-radius:25px;background:linear-gradient(145deg,#f7f8fb,#cbd4e4);box-shadow:0 28px 60px #080d17a8;display:grid;place-items:center}
+.feature-art:before{content:"";position:absolute;inset:8%;border-radius:17px;background:linear-gradient(145deg,#1d2737,#111722);box-shadow:inset 0 0 0 2px #ffffff18}
+.screen-art{z-index:1;width:72%;height:72%;border-radius:11px;background:radial-gradient(circle at 75% 25%,#8be4d755,transparent 28%),linear-gradient(135deg,#303e58,#141d2a);display:flex;flex-direction:column;justify-content:space-between;padding:12px;color:#fff}
+.screen-art b{font-size:clamp(10px,1.4vw,17px);letter-spacing:.1em}.screen-art span{font-size:8px;color:#c5d0df;letter-spacing:.14em}
+.hero-bottom{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px}.primary{background:var(--mint);color:#101923;font-weight:800;border-radius:12px;padding:12px 18px;font-size:13px}.subnote{font-size:11px;color:#aab7ca}
+.side{display:flex;flex-direction:column;gap:12px;min-height:0}.profile{border:1px solid var(--line);border-radius:20px;padding:18px;background:linear-gradient(145deg,#202a3a,#171e2a);flex:1;min-height:0}.profile h2{font-size:12px;letter-spacing:.14em;margin:0 0 18px;color:var(--muted)}.game-row{display:flex;gap:12px;align-items:center;margin-bottom:15px}.cover{width:58px;aspect-ratio:1;border-radius:13px;background:linear-gradient(140deg,#f0c4d9,#9da8e8);display:grid;place-items:center;color:#242238;font-weight:900;font-size:18px}.game-row strong{display:block;font-size:14px}.game-row small{color:var(--muted);font-size:11px}.progress{height:5px;border-radius:9px;background:#ffffff16;overflow:hidden;margin:12px 0 7px}.progress i{display:block;width:68%;height:100%;background:var(--mint);border-radius:9px}.profile .tiny{font-size:10px;color:var(--muted)}
+.shortcuts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile{min-height:76px;text-align:left;padding:13px;border:1px solid var(--line);border-radius:16px;background:#1a2230;transition:.15s}.tile:active{transform:scale(.98);background:#293449}.tile .ico{font-size:19px;display:block;margin-bottom:7px}.tile b{font-size:12px}.tile small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+footer{height:23px;display:flex;justify-content:space-between;align-items:center;color:#8794a8;font-size:10px;letter-spacing:.06em;flex-shrink:0}.nav{display:flex;gap:18px}.nav span{white-space:nowrap}
+.overlay{position:fixed;inset:0;background:#080c14c9;display:none;place-items:center;padding:20px;z-index:5}.overlay.open{display:grid}.dialog{width:min(420px,100%);border:1px solid var(--line);border-radius:20px;background:#202a3a;padding:22px;box-shadow:0 25px 80px #0009}.dialog h2{margin:0 0 8px;font-size:20px}.dialog p{color:#b8c4d5;font-size:13px;line-height:1.5}.close{background:#ffffff16;border-radius:10px;padding:9px 13px;font-size:12px}
+@media(max-width:650px){main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.hero{padding:18px}.feature-art{right:7%;top:25%;width:32%;opacity:.9}.hero h1{max-width:65%}.hero p{max-width:60%}.side{display:grid;grid-template-columns:1fr 1fr}.profile{padding:13px}.profile h2{margin-bottom:12px}.game-row{gap:8px}.cover{width:42px}.shortcuts{gap:7px}.tile{min-height:62px;padding:9px}.tile .ico{font-size:16px;margin-bottom:3px}.tile b{font-size:10px}.tile small{font-size:9px}.nav{gap:9px}}
+@media(max-height:430px){#app{padding:8px 14px;gap:7px}header{height:28px}footer{height:14px}.hero{padding:15px}.hero h1{margin:8px 0;font-size:clamp(25px,4vw,42px)}.hero p{font-size:11px}.profile{padding:12px}.profile h2{margin-bottom:8px}.game-row{margin-bottom:7px}.cover{width:38px}.tile{min-height:54px;padding:7px}.tile .ico{margin-bottom:1px}}
+@media(orientation:portrait){body{width:100dvh;height:100vw;position:absolute;top:0;left:100vw;transform:rotate(90deg);transform-origin:top left}#app{width:100%;height:100%}}
+</style>
+</head>
+<body>
+<div id="app">
+<header><div class="brand"><div class="mark">M</div><div><strong>MISOYU</strong><small>POSOLE 1</small></div></div><div class="status"><span><i class="dot"></i><b>Système prêt</b></span><span id="clock">--:--</span><span>▰ 87%</span></div></header>
+<main>
+<section class="hero"><div class="hero-copy"><div class="eyebrow">MISOYU OS · VERSION 1.0</div><h1>Votre espace.<br>Vos jeux.</h1><p>Retrouvez vos jeux et vos contenus dans une interface pensée pour POSOLE 1.</p></div><div class="feature-art"><div class="screen-art"><b>POSOLE<br>PLAY</b><span>READY WHEN YOU ARE</span></div></div><div class="hero-bottom"><button class="primary" onclick="openPanel('Jeux')">Explorer les jeux&nbsp; →</button><span class="subnote">Une console. Tout votre univers.</span></div></section>
+<aside class="side"><section class="profile"><h2>REPRENDRE</h2><div class="game-row"><div class="cover">✦</div><div><strong>Votre prochain jeu</strong><small>Prêt à être lancé</small></div></div><div class="progress"><i></i></div><div class="tiny">Espace de jeu · aperçu de l'interface</div></section><div class="shortcuts">
+<button class="tile" onclick="openPanel('Jeux')"><span class="ico">▣</span><b>Bibliothèque</b><small>Vos jeux</small></button><button class="tile" onclick="openPanel('Applications')"><span class="ico">✣</span><b>Applications</b><small>Vos outils</small></button><button class="tile" onclick="openPanel('Médiathèque')"><span class="ico">▤</span><b>Médiathèque</b><small>Images & vidéos</small></button><button class="tile" onclick="openPanel('Paramètres')"><span class="ico">⚙</span><b>Paramètres</b><small>Personnaliser</small></button>
+</div></aside></main><footer><span>MISOYU INTERACTIVE</span><div class="nav"><span>ACCUEIL</span><span>COLLECTION</span><span>PROFIL</span></div><span>POSOLE 1 · 2026</span></footer></div>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closePanel()"><div class="dialog"><h2 id="dlgTitle"></h2><p id="dlgText"></p><button class="close" onclick="closePanel()">Fermer</button></div></div>
+<script>
+function tick(){document.getElementById('clock').textContent=new Intl.DateTimeFormat('fr-FR',{hour:'2-digit',minute:'2-digit'}).format(new Date())}tick();setInterval(tick,10000);
+function openPanel(n){document.getElementById('dlgTitle').textContent=n;document.getElementById('dlgText').textContent=n==='Jeux'?'Votre bibliothèque de jeux apparaîtra ici. Cette première version pose les bases de MISOYU OS.':n==='Paramètres'?'Les réglages de la console seront regroupés ici.':'Cet espace est prêt à accueillir vos contenus dans les prochaines étapes du projet.';document.getElementById('overlay').classList.add('open')}
+function closePanel(){document.getElementById('overlay').classList.remove('open')}
+if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.error))}
+</script></body></html>
